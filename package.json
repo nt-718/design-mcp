@@ -1,0 +1,46 @@
+{
+  "name": "design-md-mcp",
+  "version": "0.1.0",
+  "description": "MCP server that exposes DESIGN.md design system knowledge from awesome-design-md collections",
+  "type": "module",
+  "license": "MIT",
+  "author": "",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-org/design-md-analyzer.git",
+    "directory": "mcp-server"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "design-system",
+    "design-md",
+    "ai",
+    "cursor"
+  ],
+  "bin": {
+    "design-md-mcp": "./dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsc && node --input-type=module -e \"import { readFileSync, writeFileSync } from 'node:fs'; const f='dist/index.js'; writeFileSync(f, '#!/usr/bin/env node\\n' + readFileSync(f));\"",
+    "dev": "tsx src/index.ts",
+    "start": "node dist/index.js",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.12.1",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.21",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3"
+  }
+}

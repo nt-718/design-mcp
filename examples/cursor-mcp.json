@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "design-md": {
+      "command": "node",
+      "args": ["/absolute/path/to/design-md-analyzer/mcp-server/dist/index.js"],
+      "env": {
+        "DESIGN_MD_ROOT": "/absolute/path/to/design-md-analyzer"
+      },
+      "sandboxEnabled": false
+    }
+  }
+}
